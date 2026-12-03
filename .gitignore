@@ -3,6 +3,7 @@
 ignore/*
 release/*
 build/*
+result
 
 *.ini
 *.exe
