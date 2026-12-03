@@ -114,6 +114,8 @@ endif
 
 subdir('src')
 
+meson.install_dependency_manifest(get_option('licensedir')/'licenses.json')
+
 executable(
 	'binex',
 	[
