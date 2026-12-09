@@ -14,14 +14,11 @@
 		let
 			pkgs = nixpkgs.legacyPackages.${system};
 			lak-pkgs = lak.packages.${system};
-			wrap2nix = "${lak-pkgs.wrap2nix}/bin/wrap2nix";
+			meson2nix = lak-pkgs.meson2nix;
 			gitRev = self.shortRev or self.dirtyShortRev or "unknown";
 		in
 		{
-			binex = pkgs.callPackage ./package.nix {
-				wrap2nix = wrap2nix;
-				git_hash = gitRev;
-			};
+			binex = pkgs.callPackage ./package.nix { inherit meson2nix gitRev; };
 			default = self.packages.${system}.binex;
 		});
 	};
